@@ -16,7 +16,14 @@ import {
   useMentraBluetooth,
   useBluetoothEvent,
 } from '@mentra/bluetooth-sdk';
-import { STREAM_CONFIG, StreamProtocol } from '../utils/constants';
+import {
+  QUALITY_PRESETS,
+  STREAM_CONFIG,
+  STREAM_HEIGHT,
+  STREAM_WIDTH,
+  StreamProtocol,
+  StreamQuality,
+} from '../utils/constants';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -182,7 +189,7 @@ export function useGlassesStream() {
 
   // ─── Start Stream ───────────────────────────────────────────────────────────
   const startStream = useCallback(
-    async (key: string, protocol: StreamProtocol = 'whip') => {
+    async (key: string, protocol: StreamProtocol = 'whip', quality: StreamQuality = 'normal') => {
       if (!mentra.glasses.connected) {
         setError('Glasses not connected');
         return;
@@ -201,6 +208,7 @@ export function useGlassesStream() {
         streamUrl = `srt://${STREAM_CONFIG.MEDIAMTX_HOST}?streamid=${key}`;
       }
 
+      const qp = QUALITY_PRESETS.find((q) => q.id === quality) || QUALITY_PRESETS[1];
       const streamId = `peakstream-${Date.now()}`;
       currentStreamIdRef.current = streamId;
 
@@ -209,6 +217,13 @@ export function useGlassesStream() {
           type: 'start_stream',
           streamUrl,
           streamId,
+          // Without this the glasses pick their own (often too high) bitrate.
+          video: {
+            width: STREAM_WIDTH,
+            height: STREAM_HEIGHT,
+            bitrate: qp.bitrate,
+            fps: qp.fps,
+          },
         });
 
         startKeepAlive(streamId);

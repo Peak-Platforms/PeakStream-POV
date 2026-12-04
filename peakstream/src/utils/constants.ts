@@ -40,3 +40,14 @@ export const STREAM_PRESETS = [
 ] as const;
 
 export type StreamProtocol = 'whip' | 'rtmp' | 'srt';
+
+// Video quality sent to the glasses at stream start (720p; bitrate in bits per second).
+// Lower = holds up better on a weak hotspot or venue Wi-Fi.
+export type StreamQuality = 'low' | 'normal' | 'high';
+export const QUALITY_PRESETS: { id: StreamQuality; label: string; note: string; bitrate: number; fps: number }[] = [
+  { id: 'low', label: 'LOW', note: '1.5 Mbps · weak signal', bitrate: 1_500_000, fps: 30 },
+  { id: 'normal', label: 'NORMAL', note: '2.5 Mbps', bitrate: 2_500_000, fps: 30 },
+  { id: 'high', label: 'HIGH', note: '4 Mbps · strong Wi-Fi', bitrate: 4_000_000, fps: 30 },
+];
+export const STREAM_WIDTH = 1280;
+export const STREAM_HEIGHT = 720;

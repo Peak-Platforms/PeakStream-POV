@@ -14,7 +14,7 @@ import { DevicePicker } from '../components/DevicePicker';
 import { StreamControls } from '../components/StreamControls';
 import { LiveMetrics } from '../components/LiveMetrics';
 import { EventLog } from '../components/EventLog';
-import { StreamProtocol } from '../utils/constants';
+import { StreamProtocol, StreamQuality } from '../utils/constants';
 
 export function StreamScreen() {
   const {
@@ -41,8 +41,8 @@ export function StreamScreen() {
     );
   };
 
-  const handleStart = (key: string, protocol: StreamProtocol) => {
-    startStream(key, protocol);
+  const handleStart = (key: string, protocol: StreamProtocol, quality: StreamQuality) => {
+    startStream(key, protocol, quality);
   };
 
   const showDevicePicker = !status.glassesConnected && bleConnectionState !== 'connecting';
